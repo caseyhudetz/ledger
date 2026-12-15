@@ -633,3 +633,51 @@ body {
   .mobile-issue .story h1 { font-size: 29px; }
   .mobile-issue .story h2 { font-size: 26px; }
 }
+
+/* Promo banner linking to 44th Ward Wrapped. Full width, above the first issue. */
+.wrapped-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 28px;
+  margin: -48px -20px 40px;
+  padding: 14px 20px;
+  background: #2440ff;
+  color: #fff;
+  text-align: left;
+  text-decoration: none;
+}
+.wrapped-banner-copy {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  font: 400 17px/1.35 var(--ledger-serif);
+}
+.wrapped-banner-copy strong {
+  font: 700 25px/1.15 var(--ledger-headline);
+  letter-spacing: -0.01em;
+}
+.wrapped-banner-cta {
+  flex: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: #ffd23f;
+  color: #111;
+  font: 700 16px/1.2 var(--ledger-serif);
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .wrapped-banner:hover .wrapped-banner-cta { background: #fff; }
+}
+.wrapped-banner:focus-visible { outline: 3px solid #111; outline-offset: -6px; }
+@media (max-width: 720px) {
+  .wrapped-banner {
+    justify-content: space-between;
+    gap: 14px;
+    margin: 0;
+    padding: 12px 16px 12px 22px;
+  }
+  .wrapped-banner-copy { font-size: 14px; text-wrap: balance; }
+  .wrapped-banner-copy strong { font-size: 21px; }
+}
