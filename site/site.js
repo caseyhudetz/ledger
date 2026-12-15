@@ -64,24 +64,15 @@ document.querySelectorAll(".subscribe-form").forEach((form) => {
   });
 });
 
-// Signup dialog. The button links to the footer form, so it still works without this script.
+// Signup dialog, opened only by links to /#signup.
 {
   const dialog = document.querySelector("#signup-dialog");
-  const opener = document.querySelector(".signup-open");
-  const footer = document.querySelector(".site-footer");
 
-  if (dialog && opener && typeof dialog.showModal === "function") {
-    const open = () => {
-      if (!dialog.open) dialog.showModal();
-    };
+  if (dialog && typeof dialog.showModal === "function") {
     const openFromHash = () => {
-      if (window.location.hash === "#signup") open();
+      if (window.location.hash === "#signup" && !dialog.open) dialog.showModal();
     };
 
-    opener.addEventListener("click", (event) => {
-      event.preventDefault();
-      open();
-    });
     dialog.querySelector(".signup-close").addEventListener("click", () => dialog.close());
     dialog.addEventListener("click", (event) => {
       if (event.target !== dialog) return;
@@ -99,19 +90,14 @@ document.querySelectorAll(".subscribe-form").forEach((form) => {
     openFromHash();
   }
 
-  if (opener) {
-    const key = "ledger-subscribed";
-    const hide = () => { opener.hidden = true; };
-    try { if (window.localStorage.getItem(key)) hide(); } catch { /* storage unavailable */ }
-    document.addEventListener("ledger:subscribed", () => {
-      hide();
-      try { window.localStorage.setItem(key, "1"); } catch { /* storage unavailable */ }
-    });
-    // Step aside while the footer form is on screen.
-    if (footer && "IntersectionObserver" in window) {
-      new IntersectionObserver(([entry]) => {
-        opener.classList.toggle("is-tucked", entry.isIntersecting);
-      }).observe(footer);
+  // Readers who already signed up on this device skip the block under the newest issue next time.
+  const key = "ledger-subscribed";
+  try {
+    if (window.localStorage.getItem(key)) {
+      document.querySelectorAll(".signup-block").forEach((block) => { block.hidden = true; });
     }
-  }
+  } catch { /* storage unavailable */ }
+  document.addEventListener("ledger:subscribed", () => {
+    try { window.localStorage.setItem(key, "1"); } catch { /* storage unavailable */ }
+  });
 }

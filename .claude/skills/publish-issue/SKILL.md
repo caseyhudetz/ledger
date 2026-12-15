@@ -23,3 +23,6 @@ The live site is the `site/` folder. Cloudflare Pages deploys it automatically w
 
 ## Style
 No em dashes. No Oxford comma.
+
+## Signup block
+The two `signup-block` sections in `site/index.html` (one desktop, one mobile) always sit directly below the newest issue. When adding an issue, move them up so they stay there. No floating or persistent signup button: Casey finds it intrusive.
