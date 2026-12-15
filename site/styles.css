@@ -685,3 +685,73 @@ body {
   .wrapped-banner-copy { font-size: 14px; text-wrap: balance; }
   .wrapped-banner-copy strong { font-size: 21px; }
 }
+
+/* Newsletter signup: floating button and dialog. The footer form stays as a second way in. */
+.signup-open {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 10;
+  padding: 14px 20px;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+  box-shadow: 0 6px 22px rgb(0 0 0 / 28%);
+  font: 700 16px/1.2 var(--ledger-serif);
+  text-decoration: none;
+  transition: opacity 160ms ease, visibility 160ms ease;
+}
+.signup-open[hidden] { display: none; }
+.signup-open:hover { background: #333; }
+.signup-open:focus-visible { outline: 3px solid #2440ff; outline-offset: 2px; }
+.signup-open.is-tucked { visibility: hidden; opacity: 0; }
+.signup-dialog {
+  width: min(480px, calc(100vw - 32px));
+  padding: 34px 30px 22px;
+  border: 0;
+  border-top: 6px solid #111;
+  background: #fff;
+  color: #111;
+  text-align: center;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 35%);
+}
+.signup-dialog::backdrop { background: rgb(0 0 0 / 55%); }
+.signup-masthead {
+  display: block;
+  width: min(100%, 300px);
+  height: auto;
+  margin: 0 auto 18px;
+}
+.signup-dialog h2 {
+  margin: 0 0 10px;
+  font: 700 30px/1.12 var(--ledger-headline);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.signup-copy {
+  margin: 0 0 20px;
+  font: 17px/1.5 var(--ledger-serif);
+  text-wrap: pretty;
+}
+.signup-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: #111;
+  font: 28px/1 var(--ledger-serif);
+  cursor: pointer;
+}
+.signup-close:focus-visible { outline: 2px solid #444; outline-offset: -4px; }
+.signup-dialog .signup-status { margin: -10px 0 8px; font-size: 15px; }
+@media (max-width: 720px) {
+  .signup-dialog { padding: 32px 20px 18px; }
+  .signup-dialog h2 { font-size: 27px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signup-open { transition: none; }
+}
