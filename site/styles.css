@@ -757,7 +757,6 @@ body {
   border-bottom: 3px double #111;
   text-align: center;
 }
-.signup-block[hidden] { display: none; }
 .signup-block h2 {
   margin: 0 0 8px;
   font: 700 32px/1.12 var(--ledger-headline);

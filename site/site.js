@@ -89,15 +89,4 @@ document.querySelectorAll(".subscribe-form").forEach((form) => {
     window.addEventListener("hashchange", openFromHash);
     openFromHash();
   }
-
-  // Readers who already signed up on this device skip the block under the newest issue next time.
-  const key = "ledger-subscribed";
-  try {
-    if (window.localStorage.getItem(key)) {
-      document.querySelectorAll(".signup-block").forEach((block) => { block.hidden = true; });
-    }
-  } catch { /* storage unavailable */ }
-  document.addEventListener("ledger:subscribed", () => {
-    try { window.localStorage.setItem(key, "1"); } catch { /* storage unavailable */ }
-  });
 }
