@@ -2,6 +2,12 @@
 
 Never reuse these premises. Agents check here before pitching.
 
+## Vol. 4 (December 2026)
+- Resident Airlifted From Nettelhorst Play Lot After Three Days Trapped in Christmas Tree Forest
+- Biking on Broadway Deemed Hardest Mission in GTA VI
+- East Lakeview LEGO Set Sells Out Again
+- Neighbor Who Never Shovels Sidewalk Visited by Three Christmas Spirits
+
 ## Issue 2 (October 2026)
 - Block Party Held on Marathon Route
 - New Nettelhorst Crossing Guard Works from Home
