@@ -16,7 +16,7 @@ Online forums report that the only way to beat the level is to lobby the local a
 
 Hailed as the hottest Christmas gift for the third year running, the East Lakeview LEGO set has officially sold out across the city.
 
-“It has everything,” said one Lakeview dad, who bought it for his kids. “The block party kit comes with the cars that never moved. There are Coco bots to block the sidewalk. There are lots of rat holes and tree stumps for my kids to decorate the neighborhood with. Even the Lime scooters come lying on their sides.”
+“It has everything,” said one East Lakeview dad, who bought it for his kids. “The block party kit comes with the cars that never moved. There are Coco bots to block the sidewalk. There are rat holes, litter and tree stumps for my kids to decorate the neighborhood with. Even the Lime scooters come lying on their sides.”
 
 The set includes 240 pedestrians who share the sidewalk and 11 cars that get everything else.
 
