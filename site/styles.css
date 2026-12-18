@@ -769,3 +769,46 @@ body {
   .signup-block { margin: 30px 0 8px; padding: 28px 0 18px; }
   .signup-block h2 { font-size: 27px; }
 }
+
+/* Clickable story on the desktop front page image */
+.issue-sheet-wrap {
+  position: relative;
+  width: min(100%, 1050px);
+  margin: 0 auto;
+}
+.issue-sheet-wrap .issue-sheet { width: 100%; }
+.issue-sheet-wrap .issue-sheet:hover,
+.issue-sheet-wrap .issue-sheet:focus-visible { transform: none; }
+.story-hotspot {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 12px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+.story-hotspot > span {
+  padding: 9px 14px;
+  border-radius: 6px;
+  background: #2440ff;
+  color: #fff;
+  font: 700 15px/1.2 var(--ledger-serif);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+.story-hotspot:hover,
+.story-hotspot:focus-visible { outline: 3px solid #2440ff; outline-offset: 2px; }
+.story-hotspot:hover > span,
+.story-hotspot:focus-visible > span { opacity: 1; transform: none; }
+
+/* Link at the end of a mobile story */
+.mobile-issue .story-link a {
+  color: #2440ff;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-hotspot > span { transition: none; }
+}
